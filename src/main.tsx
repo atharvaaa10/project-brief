@@ -1,6 +1,6 @@
 import {
   ArrowDownToLine, ArrowUpRight, CalendarDays, Check, CircleHelp, FileText,
-  Flag, Layers3, Link2, Mail, PencilLine, RotateCcw, Target,
+  Flag, Layers3, Link2, Mail, PencilLine, RotateCcw, Search, Target,
 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -9,11 +9,13 @@ import {
   type BriefEdits, type Citation, type Deadline, type SourceId,
 } from './sample'
 import './styles.css'
+import { SourceWorkspace } from './source-workspace'
 
 const sourceIds: SourceId[] = ['email', 'kickoff', 'scope']
 const sectionIcons = [Target, Layers3, CircleHelp]
 
 function App() {
+  const [screen, setScreen] = useState<'sample' | 'sources'>('sample')
   const [citation, setCitation] = useState<Citation>({ source: 'email', excerpt: 0 })
   const [deadline, setDeadline] = useState<Deadline | null>(null)
   const [edits, setEdits] = useState<BriefEdits>({})
@@ -77,13 +79,22 @@ function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <div className="brand"><span className="brand-mark"><FileText size={19} aria-hidden="true" /></span> Project Brief</div>
-          <button className="button reset" type="button" onClick={resetExample}>
-            <RotateCcw size={15} aria-hidden="true" /> Reset example
-          </button>
+          <div className="workspace-nav">
+            {screen === 'sample' ? (
+              <>
+                <button className="button reset" type="button" onClick={resetExample}>
+                  <RotateCcw size={15} aria-hidden="true" /> <span className="reset-label">Reset example</span>
+                </button>
+                <button className="button workspace-action" type="button" onClick={() => setScreen('sources')}>
+                  <Search size={15} aria-hidden="true" /> Search sources
+                </button>
+              </>
+            ) : <button className="button workspace-action" type="button" onClick={() => setScreen('sample')}>Back to example</button>}
+          </div>
         </div>
       </header>
 
-      <main className="workspace">
+      <main className="workspace" hidden={screen !== 'sample'}>
         <div className="project-header">
           <div>
             <p className="eyebrow"><span /> Sample project</p>
@@ -204,6 +215,7 @@ function App() {
         </form>
         <p className="status-message" role="status">{status}</p>
       </main>
+      <SourceWorkspace active={screen === 'sources'} />
     </>
   )
 }

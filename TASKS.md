@@ -28,16 +28,16 @@ The first public milestone is a sample that anyone can try. Live AI and local pr
 
 **Done when** the public **Try an example** flow works without a sign-in or model download.
 
-## Phase 3 — Import and search project sources · Next
+## Phase 3 — Import and search project sources · Complete
 
-- [ ] Accept up to three text-based PDFs or pasted notes and show useful errors for unreadable files or scans without extractable text.
-- [ ] Split extracted text into searchable passages with source IDs, page numbers where available, and excerpt offsets.
-- [ ] Retrieve relevant passages for each brief section using keyword ranking. Keep competing passages when multiple sources could disagree.
-- [ ] Create labeled fixtures for clear requirements, missing information, conflicting dates, and relevant details buried in longer documents. Measure how often the expected passage appears in the top results.
+- [x] Accept up to three text-based PDFs or pasted notes and show useful errors for unreadable files or scans without extractable text.
+- [x] Split extracted text into searchable passages with source IDs, page numbers where available, and excerpt offsets.
+- [x] Retrieve relevant passages for each brief section using keyword ranking. The launch-date preset keeps candidates from multiple sources.
+- [x] Create labeled fixtures for clear requirements, missing information, conflicting dates, and relevant details buried in longer documents. Measure how often the expected passage appears in the top results.
 
 **Done when** the app finds the right source excerpts on labeled examples and can open those excerpts in the viewer.
 
-## Phase 4 — Generate briefs with live AI
+## Phase 4 — Generate briefs with live AI · Next
 
 - [ ] Test a small WebLLM model on a supported browser. Use measured download and generation behavior to set initial input limits.
 - [ ] Generate an editable draft from retrieved passages. Validate the draft structure and evidence references before display.

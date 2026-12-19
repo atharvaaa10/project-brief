@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Phase 2 complete. Phase 3 is next.** The interactive Northstar example is live on GitHub Pages with cited sources, editable sections, deadline review, and Markdown export. See the [live demo](https://atharvaaa10.github.io/project-brief/) and [implementation plan](TASKS.md).
+**Phase 3 complete. Phase 4 is next.** The [demo](https://atharvaaa10.github.io/project-brief/) includes the Northstar example and a browser-based source workspace for PDFs and pasted notes. Source search retrieves evidence for review. Live brief generation remains on the [implementation plan](TASKS.md).
 
 ## Decisions recorded
 
@@ -19,13 +19,15 @@ The production build passed. Headless Edge checks covered keyboard citation focu
 
 GitHub Actions built and deployed the site successfully. At the public URL, Edge checks passed at 1440 and 390 CSS pixels for layout, citation navigation, deadline resolution, and Markdown download. The served PDF matched the local fixture byte for byte. Git now treats PDFs as binary to preserve their bytes across Windows and Linux checkouts. [Successful deployment run](https://github.com/atharvaaa10/project-brief/actions/runs/50464171143)
 
+The Phase 3 baseline returned all six labeled passages within the top five across six synthetic queries, including a no-match check. Four retrieval tests pass and run in GitHub Actions. Edge checked the production build at 1440 and 320 CSS pixels, including a valid page-two match, malformed and textless PDFs, the source limit, keyboard focus, and imported text staying in the tab.
+
 | Item | Status | How to verify |
 | --- | --- | --- |
 | Model selection and first-run download | Pending | Measure download and generation on a typical laptop and check sample fallback on an unsupported browser. |
 | Citation accuracy | Verified for sample links | Tightened the sample deliverables wording to match its cited excerpt. Live citation quality still needs labeled evaluation. |
 | Conflicting evidence | Verified for sample | Both dates link to their source. The Markdown export reflects the selected date or lists both when the conflict is open. Verify persistence once the local API is built. |
-| Input limits | Pending | Test a text PDF, a scanned PDF, and a long pasted note. Use the results to document supported limits. |
+| Input limits | Verified for Phase 3 | Three sources per tab. Each PDF supports up to 5 MB, 30 pages, and 80,000 extracted characters. Pasted notes are limited to 20,000 characters. Textless and malformed PDFs produce separate messages. |
 
 ## Next checkpoint
 
-Implement input from text PDFs and pasted notes, then retrieve passages with source and page references. Git was initialized under the Windows sandbox account. Git commands run as a different local account may require an explicit, repository-scoped trust setting.
+Test a small browser model with the retrieved evidence and measure model download and generation time. Git was initialized under the Windows sandbox account. Git commands run as a different local account may require an explicit, repository-scoped trust setting.

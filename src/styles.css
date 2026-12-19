@@ -107,10 +107,58 @@ legend { padding: 0; color: var(--muted); font-size: .83rem; margin-bottom: 9px;
 mark { background: #f3e8bd; color: #332d1c; box-decoration-break: clone; padding: 2px 3px; border-radius: 3px; }
 .pdf-link { display: inline-flex; align-items: center; gap: 3px; color: var(--green); font-size: .76rem; font-weight: 650; }
 .status-message { min-height: 1.25rem; margin-top: 13px; color: var(--green); font-size: .84rem; }
+.workspace-nav { display: flex; gap: 7px; align-items: center; }
+.workspace-action { color: #173b2b; background: #d6e8cc; }
+.workspace-action:hover { background: #e5f0de; }
+.source-workbench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px; align-items: start; }
+.source-panel-body { padding: 17px 23px; }
+.field-label { display: flex; align-items: center; gap: 6px; font-size: .87rem; font-weight: 660; }
+.field-label span, .field-hint { color: var(--muted); font-size: .78rem; font-weight: 400; }
+.field-hint { margin-top: 9px; line-height: 1.5; }
+.field, .upload-input {
+  display: block; width: 100%; min-width: 0; margin-top: 6px; border: 1px solid #bacbbd;
+  border-radius: 7px; padding: 8px 10px; font: inherit; font-size: .86rem; color: inherit; background: #fff;
+}
+.upload-input::file-selector-button {
+  margin-right: 7px; border: 0; padding: 5px 8px; border-radius: 5px;
+  color: var(--green); background: #e3efdf; font-weight: 650; cursor: pointer;
+}
+.note-form { display: grid; gap: 6px; margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); }
+.note-form .field { margin: 0 0 5px; }
+.note-form textarea { resize: vertical; }
+.note-form .button { justify-self: start; }
+.source-errors { color: #8c3628; background: #fdf1ed; border-radius: 6px; padding: 10px 12px 10px 28px; font-size: .84rem; }
+.imported-sources, .evidence-results { margin: 12px 0 0; padding: 0; list-style: none; }
+.imported-sources li {
+  display: flex; align-items: center; gap: 7px; padding-block: 7px; border-top: 1px solid var(--line);
+  font-size: .84rem; overflow-wrap: anywhere;
+}
+.imported-sources li > span { flex: 1; min-width: 0; }
+.remove-source { padding: 5px; }
+.query-controls { display: flex; gap: 8px; margin-top: 6px; }
+.query-controls .field { margin: 0; }
+.section-queries { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.evidence-results { display: grid; gap: 7px; }
+.evidence-result {
+  display: grid; width: 100%; gap: 5px; border: 1px solid var(--line); border-radius: 7px;
+  background: #f8faf6; padding: 10px 12px; color: inherit; text-align: left; overflow-wrap: anywhere;
+}
+.evidence-result:hover, .evidence-result[aria-pressed="true"] { border-color: #8dad8e; background: #edf5e9; }
+.result-title { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: .79rem; font-weight: 700; }
+.result-title svg, .imported-sources svg { flex: none; }
+.result-excerpt { font-size: .85rem; line-height: 1.55; }
+.imported-viewer { grid-column: 2; }
+.imported-viewer h2 { overflow-wrap: anywhere; }
+.imported-document {
+  max-height: 340px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-size: .89rem; line-height: 1.7;
+}
 
 @media (max-width: 775px) {
   .topbar-inner, .workspace { width: calc(100% - 40px); }
   .workbench { grid-template-columns: minmax(0, 1fr); }
+  .source-workbench { grid-template-columns: minmax(0, 1fr); }
+  .imported-viewer { grid-column: 1; }
   .workspace { padding-top: 27px; }
 }
 
@@ -120,5 +168,13 @@ mark { background: #f3e8bd; color: #332d1c; box-decoration-break: clone; padding
   .project-header { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 19px; }
   .panel-header { padding: 14px; }
   .brief-body { padding-inline: 14px; }
+  .source-panel-body { padding-inline: 14px; }
   .document-heading { flex-wrap: wrap; }
+}
+
+@media (max-width: 430px) {
+  .reset-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%);
+  }
+  .reset, .workspace-action { padding-inline: 8px; }
 }

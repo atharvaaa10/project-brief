@@ -8,7 +8,7 @@ For example, a client email says a website should launch June 10. Kickoff notes 
 
 ## Current status
 
-The interactive sample is live on GitHub Pages. Document import, live generation, and persistent projects are upcoming phases.
+The interactive sample and source search are available on GitHub Pages. Live brief generation and persistent projects are upcoming phases.
 
 ## Run locally
 
@@ -22,6 +22,14 @@ npm.cmd run dev
 Open the local URL printed by Vite. To check and build the static production site, run `npm.cmd run build`. The build writes to `dist/`.
 
 Open either launch date's citation to inspect its source. Choose a date or leave the conflict open, then select **Export Markdown** to see the decision and open question in the downloaded brief.
+
+## Search your own sources
+
+Select **Search sources** and add up to three text PDFs or pasted notes. Enter a phrase or select a brief section to retrieve matching passages. Open a result to see the highlighted excerpt in the extracted text and its page number when available.
+
+Each PDF can be up to 5 MB, 30 pages, and 80,000 extracted characters. Notes are limited to 20,000 characters. Use PDFs with selectable text. Imports stay in the browser tab and are cleared on reload.
+
+Run `npm.cmd test` to reproduce the keyword baseline. It found all six labeled passages within the top five results across six synthetic queries. The empty-result case is included in those queries.
 
 ## Planned demo
 
