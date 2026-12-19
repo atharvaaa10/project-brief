@@ -19,16 +19,16 @@ The first public milestone is a sample that anyone can try. Live AI and local pr
 
 **Done when** a visitor can open the prepared sample locally, inspect both dates, select one, and download a brief that reflects their decision.
 
-## Phase 2 — Publish the portfolio demo · Next
+## Phase 2 — Publish the portfolio demo · Complete
 
 - [x] Add the GitHub Actions workflow for building and deploying the static site.
-- [ ] Connect a GitHub repository and enable GitHub Actions as its Pages publishing source.
-- [ ] Open the deployed site on desktop and at a narrow viewport. Check assets, citations, conflict review, and export using the actual public URL.
-- [ ] Add the verified URL to the [README](README.md).
+- [x] Connect a GitHub repository and enable GitHub Actions as its Pages publishing source.
+- [x] Open the deployed site on desktop and at a narrow viewport. Check assets, citations, conflict review, and export using the actual public URL.
+- [x] Add the verified URL to the [README](README.md).
 
 **Done when** the public **Try an example** flow works without a sign-in or model download.
 
-## Phase 3 — Import and search project sources
+## Phase 3 — Import and search project sources · Next
 
 - [ ] Accept up to three text-based PDFs or pasted notes and show useful errors for unreadable files or scans without extractable text.
 - [ ] Split extracted text into searchable passages with source IDs, page numbers where available, and excerpt offsets.

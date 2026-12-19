@@ -2,11 +2,13 @@
 
 Project Brief turns scattered emails, meeting notes, and PDFs into an editable project brief. It links important details back to the source and flags conflicting requirements for review.
 
+[Open the live interactive demo](https://atharvaaa10.github.io/project-brief/)
+
 For example, a client email says a website should launch June 10. Kickoff notes say June 17. Project Brief shows both dates with their sources and lets the reviewer choose the agreed date before exporting.
 
 ## Current status
 
-The interactive sample is available locally. GitHub Pages deployment, live generation, and persistent projects are upcoming phases.
+The interactive sample is live on GitHub Pages. Document import, live generation, and persistent projects are upcoming phases.
 
 ## Run locally
 

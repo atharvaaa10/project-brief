@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Phase 1 complete. Phase 2 is next.** The interactive Northstar example runs locally with cited sources, editable sections, deadline review, and Markdown export. Public deployment and live AI are pending. See the [implementation plan](TASKS.md).
+**Phase 2 complete. Phase 3 is next.** The interactive Northstar example is live on GitHub Pages with cited sources, editable sections, deadline review, and Markdown export. See the [live demo](https://atharvaaa10.github.io/project-brief/) and [implementation plan](TASKS.md).
 
 ## Decisions recorded
 
@@ -17,6 +17,8 @@
 
 The production build passed. Headless Edge checks covered keyboard citation focus, source PDF delivery, editing, resets, and export with both a resolved and unresolved deadline. The layout was checked at 1440, 390, and 320 CSS pixels.
 
+GitHub Actions built and deployed the site successfully. At the public URL, Edge checks passed at 1440 and 390 CSS pixels for layout, citation navigation, deadline resolution, and Markdown download. The served PDF matched the local fixture byte for byte. Git now treats PDFs as binary to preserve their bytes across Windows and Linux checkouts. [Successful deployment run](https://github.com/atharvaaa10/project-brief/actions/runs/50464171143)
+
 | Item | Status | How to verify |
 | --- | --- | --- |
 | Model selection and first-run download | Pending | Measure download and generation on a typical laptop and check sample fallback on an unsupported browser. |
@@ -26,4 +28,4 @@ The production build passed. Headless Edge checks covered keyboard citation focu
 
 ## Next checkpoint
 
-Configure GitHub Pages and verify the sample at its public URL. Git was initialized under the Windows sandbox account. Git commands run as a different local account may require an explicit, repository-scoped trust setting.
+Implement input from text PDFs and pasted notes, then retrieve passages with source and page references. Git was initialized under the Windows sandbox account. Git commands run as a different local account may require an explicit, repository-scoped trust setting.
