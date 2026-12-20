@@ -10,6 +10,7 @@ import {
 } from './sample'
 import './styles.css'
 import { SourceWorkspace } from './source-workspace'
+import { downloadMarkdown } from './download'
 
 const sourceIds: SourceId[] = ['email', 'kickoff', 'scope']
 const sectionIcons = [Target, Layers3, CircleHelp]
@@ -55,14 +56,7 @@ function App() {
   }
 
   function exportBrief() {
-    const url = URL.createObjectURL(new Blob([createMarkdown(edits, deadline)], { type: 'text/markdown;charset=utf-8' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = project.filename
-    document.body.append(link)
-    link.click()
-    link.remove()
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+    downloadMarkdown(project.filename, createMarkdown(edits, deadline))
     setStatus('Brief exported as Markdown.')
   }
 

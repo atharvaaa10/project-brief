@@ -153,6 +153,20 @@ mark { background: #f3e8bd; color: #332d1c; box-decoration-break: clone; padding
   max-height: 340px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
   font-size: .89rem; line-height: 1.7;
 }
+.draft-workspace { margin-top: 20px; }
+.generated-review { margin-top: 20px; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.generated-review .imported-viewer { grid-column: auto; }
+.generated-draft .source-panel-body { padding-top: 0; }
+.draft-row { margin-top: 9px; overflow-wrap: anywhere; }
+.draft-row .query-controls { align-items: flex-start; }
+.draft-row .citation { margin-top: 3px; overflow-wrap: anywhere; text-align: left; }
+.date-choice { display: flex; align-items: baseline; gap: 7px; font-size: .9rem; }
+.date-choice input { flex: none; accent-color: var(--green); }
+.date-review { font-size: .85rem; color: var(--muted); }
+.generation-progress, .generation-error { font-size: .87rem; line-height: 1.45; }
+.generation-progress { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.generation-progress progress { max-width: 100%; accent-color: var(--green); }
+.generation-error { color: #8c3628; }
 
 @media (max-width: 775px) {
   .topbar-inner, .workspace { width: calc(100% - 40px); }

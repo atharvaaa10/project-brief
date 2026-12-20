@@ -15,8 +15,8 @@ The public build needs no backend or API key. It bundles a synthetic sample and 
 
 1. Parse each text PDF or pasted note. Keep a source ID, title, page number for PDFs, and text offsets for excerpts. Surface failures such as an unreadable file or a PDF with no extractable text.
 2. Split text into page or paragraph chunks. Start with keyword ranking and retrieve evidence separately for goals, deliverables, and deadlines. Keep multiple relevant excerpts for fields that can conflict. Compare with an embedding-based baseline once evaluation fixtures exist.
-3. Send retrieved chunks and their IDs to the model with a structured output schema. Require the draft to express missing values as questions and to list competing claims with evidence when sources disagree.
-4. Validate the output before display. Check schema, source IDs, and referenced excerpts against the retrieved chunks. An existing reference is not proof of support, so evaluate whether citations actually support the claim against labeled examples.
+3. Select up to eight retrieved passages across the brief sections. Run a lazy-loaded WebLLM worker with Qwen2.5-0.5B Instruct and a structured schema. Ask for short, exact quotes with passage IDs and retain separate date candidates for review.
+4. Validate every quote against its reported passage and section before display, and use the quote offsets for the source highlight. Keep explicit date candidates and open questions when the model omits them. For empty goal and deliverable sections, use explicitly labeled statements where available. Missing sections surface review prompts.
 5. Render the draft and source viewer from the same data. Record reviewer decisions explicitly and generate Markdown from the reviewed brief.
 
 ## Data contract

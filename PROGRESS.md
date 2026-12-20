@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Phase 3 complete. Phase 4 is next.** The [demo](https://atharvaaa10.github.io/project-brief/) includes the Northstar example and a browser-based source workspace for PDFs and pasted notes. Source search retrieves evidence for review. Live brief generation remains on the [implementation plan](TASKS.md).
+**Phase 4 implemented locally.** A WebLLM worker generates editable drafts from retrieved excerpts. The public update is awaiting deployment and verification. See the [demo](https://atharvaaa10.github.io/project-brief/) and [implementation plan](TASKS.md).
 
 ## Decisions recorded
 
@@ -21,6 +21,10 @@ GitHub Actions built and deployed the site successfully. At the public URL, Edge
 
 The Phase 3 baseline returned all six labeled passages within the top five across six synthetic queries, including a no-match check. Four retrieval tests pass and run in GitHub Actions. Edge checked the production build at 1440 and 320 CSS pixels, including a valid page-two match, malformed and textless PDFs, the source limit, keyboard focus, and imported text staying in the tab.
 
+The first local WebGPU load took 30.5 s on this machine. Its draft omitted both launch dates and misclassified one as a deliverable. After adding per-section evidence checks and preserving explicit review items, the final cached runs loaded the model in 1.2–1.8 s and generated in 7.3–17.9 s. The three labeled packets included a PDF, a missing deadline, and a conflict. All 11 displayed citation spans matched their sources, all 14 labeled phrases were covered, and the only conflicting packet showed both date candidates. These observations come from a small synthetic set on one machine. The keyword baseline recovered all labeled passages in the existing retrieval fixtures, so the retrieval method stayed in place.
+
+Edge also verified cancellation and retry, keyboard source navigation, and the sample and search flow with WebGPU disabled at 320 CSS pixels.
+
 | Item | Status | How to verify |
 | --- | --- | --- |
 | Model selection and first-run download | Pending | Measure download and generation on a typical laptop and check sample fallback on an unsupported browser. |
@@ -30,4 +34,4 @@ The Phase 3 baseline returned all six labeled passages within the top five acros
 
 ## Next checkpoint
 
-Test a small browser model with the retrieved evidence and measure model download and generation time. Git was initialized under the Windows sandbox account. Git commands run as a different local account may require an explicit, repository-scoped trust setting.
+Verify generation with PDF and pasted notes at the public URL, then start the local project API. Git was initialized under the Windows sandbox account. Git commands run as a different local account may require an explicit, repository-scoped trust setting.

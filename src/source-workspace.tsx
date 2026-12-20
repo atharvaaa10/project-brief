@@ -1,6 +1,8 @@
 import { ArrowUpRight, FileText, Search, Upload, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { indexSources, retrieve, sectionQueries, sourceLimits, type ProjectSource } from './retrieval'
+import { PassageView } from './passage-view'
+import { GeneratedBrief } from './generated-brief'
 
 export function SourceWorkspace({ active }: { active: boolean }) {
   const [sources, setSources] = useState<ProjectSource[]>([])
@@ -13,25 +15,15 @@ export function SourceWorkspace({ active }: { active: boolean }) {
   const [errors, setErrors] = useState<string[]>([])
   const [status, setStatus] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
-  const excerpt = useRef<HTMLElement>(null)
   const atLimit = sources.length >= sourceLimits.count
 
   const passages = useMemo(() => indexSources(sources), [sources])
   const results = useMemo(() => retrieve(passages, submittedQuery), [passages, submittedQuery])
   const match = results.find((result) => result.id === selected)
-  const sourcePage = sources.find((source) => source.id === match?.sourceId)
-    ?.pages.find((page) => page.number === match?.page)
 
   useEffect(() => {
     if (active) heading.current?.focus()
   }, [active])
-
-  useEffect(() => {
-    if (active && match) {
-      excerpt.current?.focus({ preventScroll: true })
-      excerpt.current?.scrollIntoView({ block: 'nearest' })
-    }
-  }, [active, match])
 
   async function importFiles(files: File[]) {
     if (busy || atLimit || !files.length) return
@@ -194,20 +186,9 @@ export function SourceWorkspace({ active }: { active: boolean }) {
             )}
           </div>
         </section>
-        {match && sourcePage && (
-          <section className="panel imported-viewer" aria-labelledby="passage-heading">
-            <div className="panel-header">
-              <div>
-                <h2 id="passage-heading">{match.sourceTitle}</h2>
-                <p className="panel-subtitle">{match.page === null ? 'Pasted note' : `Extracted text · Page ${match.page}`}</p>
-              </div>
-            </div>
-            <div className="source-document imported-document" tabIndex={0} aria-label="Source text">
-              {sourcePage.text.slice(0, match.start)}<mark ref={excerpt} tabIndex={-1}>{match.text}</mark>{sourcePage.text.slice(match.end)}
-            </div>
-          </section>
-        )}
+        {match && <PassageView match={match} sources={sources} active={active} />}
       </div>
+      <GeneratedBrief active={active} passages={passages} sources={sources} importing={busy} />
     </main>
   )
 }
