@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Phase 4 implemented locally.** A WebLLM worker generates editable drafts from retrieved excerpts. The public update is awaiting deployment and verification. See the [demo](https://atharvaaa10.github.io/project-brief/) and [implementation plan](TASKS.md).
+**Phase 4 complete. Phase 5 is next.** A WebLLM worker generates editable, cited drafts in the [public demo](https://atharvaaa10.github.io/project-brief/). See the [implementation plan](TASKS.md).
 
 ## Decisions recorded
 
@@ -25,6 +25,8 @@ The first local WebGPU load took 30.5 s on this machine. Its draft omitted both 
 
 Edge also verified cancellation and retry, keyboard source navigation, and the sample and search flow with WebGPU disabled at 320 CSS pixels.
 
+The same three packets passed on the published site with 11 verified citations and 14 expected phrases. The public run confirmed draft edits, reviewer date selection, and Markdown export. In a fresh Edge session model load took 27.9 s and generation took 36.5 s for the first packet. Subsequent loads took 1.1 s and generation took 6.2–11.8 s. [Successful deployment run](https://github.com/atharvaaa10/project-brief/actions/runs/50593512869)
+
 | Item | Status | How to verify |
 | --- | --- | --- |
 | Model selection and first-run download | Pending | Measure download and generation on a typical laptop and check sample fallback on an unsupported browser. |
@@ -34,4 +36,4 @@ Edge also verified cancellation and retry, keyboard source navigation, and the s
 
 ## Next checkpoint
 
-Verify generation with PDF and pasted notes at the public URL, then start the local project API. Git was initialized under the Windows sandbox account. Git commands run as a different local account may require an explicit, repository-scoped trust setting.
+Implement the local project API and durable review history. Git was initialized under the Windows sandbox account. Git commands run as a different local account may require an explicit, repository-scoped trust setting.

@@ -37,17 +37,17 @@ The first public milestone is a sample that anyone can try. Live AI and local pr
 
 **Done when** the app finds the right source excerpts on labeled examples and can open those excerpts in the viewer.
 
-## Phase 4 — Generate briefs with live AI · In progress
+## Phase 4 — Generate briefs with live AI · Complete
 
 - [x] Test a small WebLLM model on a supported browser. Bound the input to eight retrieved passages and record cold and cached load timings.
 - [x] Generate an editable draft from retrieved passages. Validate the draft structure and evidence references before display.
 - [x] Show progress, unsupported-browser, and retry states. Keep the prepared sample accessible independently of live generation.
 - [x] Measure citation validity, whether cited passages support the claims, conflict detection, and generation time. Keep the keyword baseline for this release.
-- [ ] Deploy the updated demo and verify generation from new inputs on a supported browser at the public URL.
+- [x] Deploy the updated demo and verify generation from new inputs on a supported browser at the public URL.
 
 **Done when** a visitor with a supported browser can turn new PDFs and notes into a cited brief, review unresolved details, and export it. The evaluation results are reproducible from the labeled fixtures.
 
-## Phase 5 — Add local full-stack persistence
+## Phase 5 — Add local full-stack persistence · Next
 
 - [ ] Implement a FastAPI and SQLite API for projects, source text, brief revisions, and review decisions.
 - [ ] Connect the existing UI to local save, reopen, and revision history.
