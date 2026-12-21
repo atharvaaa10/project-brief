@@ -29,6 +29,10 @@ The same three packets passed on the published site with 11 verified citations a
 
 The local app passed an Edge restart test at 320 CSS pixels using a fresh Python virtual environment and an isolated database. The test saved an imported PDF and pasted note, reopened their extracted text after a server restart, and confirmed draft edits, citations, a chosen date, and Markdown export. Restoring an older snapshot created a new revision. Four API tests passed, including a simulated rollback and simultaneous saves against the same revision. The public build excludes local project requests.
 
+The FastAPI-served app also passed all three WebGPU packets with 11 source-matched citations and 14 expected phrases. Generation took 7.5–78.0 s across these packets on this machine. Saved projects also reopened and exported with WebGPU disabled in the restart test.
+
+The public Pages build passed source search at 1440 and 390 CSS pixels. The published UI made no local API requests. [Successful deployment run](https://github.com/atharvaaa10/project-brief/actions/runs/50727673479)
+
 | Item | Status | How to verify |
 | --- | --- | --- |
 | Model selection and first-run download | Verified on Edge | The model uses about 300 MB on first use. The example and source search were tested with WebGPU disabled. |
