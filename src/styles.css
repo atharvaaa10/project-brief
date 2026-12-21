@@ -154,6 +154,8 @@ mark { background: #f3e8bd; color: #332d1c; box-decoration-break: clone; padding
   font-size: .89rem; line-height: 1.7;
 }
 .draft-workspace { margin-top: 20px; }
+.project-library { margin-bottom: 20px; }
+.project-library-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 12px; align-items: end; }
 .generated-review { margin-top: 20px; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
 .generated-review .imported-viewer { grid-column: auto; }
 .generated-draft .source-panel-body { padding-top: 0; }

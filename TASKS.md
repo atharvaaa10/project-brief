@@ -47,15 +47,15 @@ The first public milestone is a sample that anyone can try. Live AI and local pr
 
 **Done when** a visitor with a supported browser can turn new PDFs and notes into a cited brief, review unresolved details, and export it. The evaluation results are reproducible from the labeled fixtures.
 
-## Phase 5 — Add local full-stack persistence · Next
+## Phase 5 — Add local full-stack persistence · Complete
 
-- [ ] Implement a FastAPI and SQLite API for projects, source text, brief revisions, and review decisions.
-- [ ] Connect the existing UI to local save, reopen, and revision history.
-- [ ] Verify atomic saves and restart recovery. Add run commands and a walkthrough to the README.
+- [x] Implement a FastAPI and SQLite API for projects, source text, brief revisions, and review decisions.
+- [x] Connect the existing UI to local save, reopen, and revision history.
+- [x] Verify atomic saves and restart recovery. Add run commands and a walkthrough to the README.
 
 **Done when** someone can follow the README from a fresh checkout, save a reviewed brief, and reopen it after restarting the local app.
 
-## Phase 6 — Verify the release and test with a user
+## Phase 6 — Verify the release and test with a user · Next
 
 - [ ] Check the public demo and local edition against the PRD release criteria. Record fixes and verification in [Progress and fixes](PROGRESS.md).
 - [ ] Publish a short walkthrough, evaluation results, and known limitations alongside the demo link.

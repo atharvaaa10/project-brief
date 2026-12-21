@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    { "id": "client", "title": "Client notes", "kind": "note", "pages": [{ "number": null, "text": "🚀 Launch: June 10." }] },
+    { "id": "team", "title": "Team notes", "kind": "note", "pages": [{ "number": null, "text": "Launch: June 17." }] }
+  ],
+  "review": {
+    "draft": {
+      "goals": [{ "id": "goals-0", "text": "Prepare onboarding.", "evidence": null }],
+      "deliverables": [],
+      "dates": [
+        {
+          "id": "dates-0", "text": "June 10",
+          "evidence": { "id": "client:note:0", "sourceId": "client", "sourceTitle": "Client notes", "page": null, "start": 11, "end": 18, "text": "June 10" }
+        },
+        {
+          "id": "dates-1", "text": "June 17",
+          "evidence": { "id": "team:note:0", "sourceId": "team", "sourceTitle": "Team notes", "page": null, "start": 8, "end": 15, "text": "June 17" }
+        }
+      ],
+      "questions": []
+    },
+    "sources": [
+      { "id": "client", "title": "Client notes", "kind": "note", "pages": [{ "number": null, "text": "🚀 Launch: June 10." }] },
+      { "id": "team", "title": "Team notes", "kind": "note", "pages": [{ "number": null, "text": "Launch: June 17." }] }
+    ],
+    "chosenDate": "dates-0",
+    "rejected": 0,
+    "loadMs": 500,
+    "generationMs": 1200
+  }
+}

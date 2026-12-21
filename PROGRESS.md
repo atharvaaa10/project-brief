@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Phase 4 complete. Phase 5 is next.** A WebLLM worker generates editable, cited drafts in the [public demo](https://atharvaaa10.github.io/project-brief/). See the [implementation plan](TASKS.md).
+**Phase 5 complete. Phase 6 is next.** The local full-stack edition saves sources, reviewed drafts, and revision history in SQLite. See [local setup](README.md#run-locally), the [public demo](https://atharvaaa10.github.io/project-brief/), and the [implementation plan](TASKS.md).
 
 ## Decisions recorded
 
@@ -27,13 +27,15 @@ Edge also verified cancellation and retry, keyboard source navigation, and the s
 
 The same three packets passed on the published site with 11 verified citations and 14 expected phrases. The public run confirmed draft edits, reviewer date selection, and Markdown export. In a fresh Edge session model load took 27.9 s and generation took 36.5 s for the first packet. Subsequent loads took 1.1 s and generation took 6.2–11.8 s. [Successful deployment run](https://github.com/atharvaaa10/project-brief/actions/runs/50593512869)
 
+The local app passed an Edge restart test at 320 CSS pixels using a fresh Python virtual environment and an isolated database. The test saved an imported PDF and pasted note, reopened their extracted text after a server restart, and confirmed draft edits, citations, a chosen date, and Markdown export. Restoring an older snapshot created a new revision. Four API tests passed, including a simulated rollback and simultaneous saves against the same revision. The public build excludes local project requests.
+
 | Item | Status | How to verify |
 | --- | --- | --- |
-| Model selection and first-run download | Pending | Measure download and generation on a typical laptop and check sample fallback on an unsupported browser. |
-| Citation accuracy | Verified for sample links | Tightened the sample deliverables wording to match its cited excerpt. Live citation quality still needs labeled evaluation. |
-| Conflicting evidence | Verified for sample | Both dates link to their source. The Markdown export reflects the selected date or lists both when the conflict is open. Verify persistence once the local API is built. |
+| Model selection and first-run download | Verified on Edge | The model uses about 300 MB on first use. The example and source search were tested with WebGPU disabled. |
+| Citation accuracy | Verified on labeled packets and saved revisions | The browser fixture checked each displayed citation against its source. The API validated the same UTF-16 excerpt offsets, including a date following an emoji. |
+| Conflicting evidence | Verified on labeled packets and after restart | The sample preserved both date candidates. The local browser test restored the selected date after restart and restored an earlier choice from history. |
 | Input limits | Verified for Phase 3 | Three sources per tab. Each PDF supports up to 5 MB, 30 pages, and 80,000 extracted characters. Pasted notes are limited to 20,000 characters. Textless and malformed PDFs produce separate messages. |
 
 ## Next checkpoint
 
-Implement the local project API and durable review history. Git was initialized under the Windows sandbox account. Git commands run as a different local account may require an explicit, repository-scoped trust setting.
+Verify both editions against the release criteria, publish a walkthrough, and run a user trial. Git was initialized under the Windows sandbox account. Git commands run as a different local account may require an explicit, repository-scoped trust setting.

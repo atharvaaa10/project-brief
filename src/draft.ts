@@ -8,7 +8,7 @@ export const draftSections = [
 ] as const
 
 export type SectionKey = (typeof draftSections)[number]['key']
-export type DraftItem = { id: string; text: string; evidence?: Passage }
+export type DraftItem = { id: string; text: string; evidence?: Passage | null }
 export type Draft = Record<SectionKey, DraftItem[]>
 
 const itemSchema = {

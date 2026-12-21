@@ -1,4 +1,8 @@
 node_modules/
 dist/
+dist-local/
+.project-brief/
+.venv/
+__pycache__/
 .npm-cache/
 *.local

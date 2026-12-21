@@ -3,9 +3,15 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { indexSources, retrieve, sectionQueries, sourceLimits, type ProjectSource } from './retrieval'
 import { PassageView } from './passage-view'
 import { GeneratedBrief } from './generated-brief'
+import { ProjectLibrary } from './project-library'
+import type { ProjectSnapshot, Review } from './project-data'
 
 export function SourceWorkspace({ active }: { active: boolean }) {
   const [sources, setSources] = useState<ProjectSource[]>([])
+  const [review, setReview] = useState<Review | null>(null)
+  const [reviewBusy, setReviewBusy] = useState(false)
+  const [libraryBusy, setLibraryBusy] = useState(false)
+  const [workspaceVersion, setWorkspaceVersion] = useState(0)
   const [title, setTitle] = useState('')
   const [note, setNote] = useState('')
   const [query, setQuery] = useState('')
@@ -92,15 +98,31 @@ export function SourceWorkspace({ active }: { active: boolean }) {
     setSelected(null)
   }
 
+  function openSnapshot(snapshot: ProjectSnapshot) {
+    setSources(snapshot.sources)
+    setReview(snapshot.review)
+    setWorkspaceVersion((version) => version + 1)
+    setReviewBusy(false)
+    setTitle('')
+    setNote('')
+    setErrors([])
+    setStatus('')
+    search('')
+  }
+
   return (
     <main className="workspace" hidden={!active}>
       <div className="project-header">
         <div>
           <h1 ref={heading} tabIndex={-1}>Search project sources</h1>
-          <p className="summary">Find supporting passages in up to three PDFs or notes. Your documents stay in this browser tab.</p>
+          <p className="summary">{import.meta.env.MODE === 'desktop'
+            ? 'Find supporting passages in PDFs or notes. Save reviewed work to this computer.'
+            : 'Find supporting passages in up to three PDFs or notes. Your documents stay in this browser tab.'}</p>
         </div>
       </div>
-      <div className="source-workbench">
+      {import.meta.env.MODE === 'desktop' && <ProjectLibrary active={active} snapshot={{ schemaVersion: 1, sources, review }}
+        working={busy || reviewBusy} onOpen={openSnapshot} onBusyChange={setLibraryBusy} />}
+      <div className="source-workbench" inert={libraryBusy}>
         <section className="panel" aria-labelledby="import-heading">
           <div className="panel-header">
             <h2 id="import-heading">Your sources</h2>
@@ -188,7 +210,8 @@ export function SourceWorkspace({ active }: { active: boolean }) {
         </section>
         {match && <PassageView match={match} sources={sources} active={active} />}
       </div>
-      <GeneratedBrief active={active} passages={passages} sources={sources} importing={busy} />
+      <GeneratedBrief key={workspaceVersion} active={active} passages={passages} sources={sources} importing={busy} locked={libraryBusy}
+        review={review} onReviewChange={setReview} onBusyChange={setReviewBusy} />
     </main>
   )
 }

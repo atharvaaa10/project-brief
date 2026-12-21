@@ -4,7 +4,7 @@
 
 | Component | Public portfolio demo | Local full-stack edition |
 | --- | --- | --- |
-| UI | React, TypeScript, and Vite on GitHub Pages | Same React app with an API base URL |
+| UI | React, TypeScript, and Vite on GitHub Pages | A desktop-mode build served by FastAPI from `dist-local/` |
 | AI | WebLLM in a browser worker on supported devices | Same browser pipeline so generation behavior can be compared directly |
 | Sources | Browser PDF parsing and pasted text | Browser parsing plus optional project persistence through the local API |
 | Storage | Session state for uploaded sources and edits | FastAPI and SQLite for projects, source text, brief revisions, and decisions |
@@ -29,7 +29,9 @@ The public build needs no backend or API key. It bundles a synthetic sample and 
 | Brief revision | ID, project ID, revision number, section items, evidence references, open questions |
 | Review decision | Revision ID, item ID, chosen or entered value, decision status, timestamp |
 
-Keep the brief and evidence schema versioned in the repository. Use shared fixtures to verify the TypeScript frontend and Python API agree. Writes that save a new revision and its decisions should be atomic so a reload can never show a partially saved review.
+The API persists immutable version-1 snapshots of imported sources and reviewed briefs. A reviewed draft keeps its original source snapshot so citations can still be opened from older revisions. Python validates source IDs, review choices, and exact evidence spans using the browser's UTF-16 offsets. The [shared fixture](tests/project-v1.json) exercises this contract in the API and browser tests.
+
+`GET /api/projects` lists projects. The project endpoint opens the latest durable revision, and its `revisions` endpoint lists, opens, or appends revisions. Saving uses one SQLite transaction to append the snapshot and advance the project head. A stale base revision returns HTTP 409, so opening an older revision can restore it as a new commit without overwriting history. The local UI and API share one loopback origin.
 
 ## Runtime checks
 

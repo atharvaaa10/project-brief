@@ -8,18 +8,25 @@ For example, a client email says a website should launch June 10. Kickoff notes 
 
 ## Current status
 
-The interactive sample, source search, and on-device brief generation are available on GitHub Pages. Persistent projects are the next phase.
+The interactive sample, source search, and on-device brief generation are available on GitHub Pages. The local full-stack edition adds saved projects and revision history.
 
 ## Run locally
 
-Run these commands in PowerShell with Node.js 24 and npm.
+Run these commands in PowerShell with Node.js 24, npm, and Python 3.12.
 
 ```powershell
 npm.cmd ci
-npm.cmd run dev
+npm.cmd run build:local
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r server/requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn server.app:app --host 127.0.0.1 --port 8000 --no-proxy-headers
 ```
 
-Open the local URL printed by Vite. To check and build the static production site, run `npm.cmd run build`. The build writes to `dist/`.
+Open [the local app](http://127.0.0.1:8000/), then select **Search sources**. Import sources, generate and review a brief, and use **Local projects** to name and save it. After restarting the server, select the saved project and choose **Open project**. Use **Revision history** to reopen a saved version. Saving from a historical version creates a new latest revision.
+
+FastAPI serves the UI and API at the same local address. SQLite stores extracted source text, draft revisions, and review choices in `.project-brief/projects.sqlite3`. To use a different database file, set `PROJECT_BRIEF_DB_PATH` before starting the server.
+
+For static frontend development, use `npm.cmd run dev`. The GitHub Pages build uses `npm.cmd run build` and writes to `dist/`. The local build writes to `dist-local/`.
 
 Open either launch date's citation to inspect its source. Choose a date or leave the conflict open, then select **Export Markdown** to see the decision and open question in the downloaded brief.
 
@@ -27,7 +34,7 @@ Open either launch date's citation to inspect its source. Choose a date or leave
 
 Select **Search sources** and add up to three text PDFs or pasted notes. Enter a phrase or select a brief section to retrieve matching passages. Open a result to see the highlighted excerpt in the extracted text and its page number when available.
 
-Each PDF can be up to 5 MB, 30 pages, and 80,000 extracted characters. Notes are limited to 20,000 characters. Use PDFs with selectable text. Imports stay in the browser tab and are cleared on reload.
+Each PDF can be up to 5 MB, 30 pages, and 80,000 extracted characters. Notes are limited to 20,000 characters. Use PDFs with selectable text. On the public demo, imports stay in the browser tab and are cleared on reload.
 
 Run `npm.cmd test` to reproduce the keyword baseline. It found all six labeled passages within the top five results across six synthetic queries. The empty-result case is included in those queries.
 
@@ -35,7 +42,7 @@ Run `npm.cmd test` to reproduce the keyword baseline. It found all six labeled p
 
 From **Search sources**, import documents and select **Generate brief**. The app retrieves passages for each section, then runs Qwen2.5-0.5B Instruct with WebLLM in a browser worker. First use downloads about 300 MB of model and runtime files. Use a WebGPU-capable browser with hardware acceleration. Search and the prepared example work independently. [Model files](https://huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/tree/main) · [WebLLM documentation](https://webllm.mlc.ai/docs/user/basic_usage.html)
 
-Review each quote in its original context, select a date or leave it open, and export Markdown. Changes to extracted wording are marked reviewer-entered. Your sources and draft stay in the tab, and first-time model downloads come from public model hosts.
+Review each quote in its original context, select a date or leave it open, and export Markdown. Changes to extracted wording are marked reviewer-entered. Generation uses your device, and first-time model downloads come from public model hosts.
 
 ### Reproduce the browser evaluation
 
@@ -53,13 +60,18 @@ node tests/evaluate-browser.mjs http://127.0.0.1:4173/
 
 The runner imports labeled packets that cover conflicting dates, a missing deadline, and a PDF combined with a pasted note. It checks displayed citations against the original text, reports section coverage and visible date conflicts, and tests editing and export. The checked-in Node tests also cover malformed drafts and invalid evidence references.
 
-## Planned demo
+### Verify local storage
 
-- **Try an example** opens a prepared website-redesign brief with clickable sources, a date conflict to resolve, and Markdown export.
-- **Generate a brief** accepts PDFs and pasted text and runs live AI in supported browsers. The first run requires a model download.
-- The public portfolio demo will use GitHub Pages and its default URL. The local full-stack edition will add persistent projects and review history through FastAPI and SQLite.
+The API tests cover restart recovery, snapshot validation, competing saves, and transaction rollback. The Microsoft Edge browser check uses an isolated database and a shared reviewed-brief fixture.
 
-The MVP targets ₹0 in hosting, software, and AI API fees. Public demo generation uses the visitor's device. The sample walkthrough requires only a browser and an internet connection.
+```powershell
+.\.venv\Scripts\python.exe -m pip install httpx==0.28.1
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -v
+npm.cmd install --no-save --package-lock=false playwright
+npm.cmd run build:local
+$env:PROJECT_BRIEF_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
+node tests/local-browser.mjs
+```
 
 ## GitHub Pages deployment
 

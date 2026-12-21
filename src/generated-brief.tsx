@@ -1,34 +1,40 @@
 import { ArrowDownToLine, Link2, Sparkles, X } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { draftMarkdown, draftSections, evidenceLabel, selectEvidence, validateDraft, type Draft, type SectionKey } from './draft'
 import { downloadMarkdown } from './download'
 import type { ModelProgress } from './on-device-model'
 import { PassageView } from './passage-view'
+import type { Review } from './project-data'
 import type { Passage, ProjectSource } from './retrieval'
 
-type Generated = {
-  draft: Draft
-  sources: readonly ProjectSource[]
-  rejected: number
-  loadMs: number
-  generationMs: number
-}
-
-export function GeneratedBrief({ active, passages, sources, importing }: {
+export function GeneratedBrief({ active, passages, sources, importing, locked, review: state, onReviewChange: setState, onBusyChange }: {
   active: boolean
   passages: readonly Passage[]
   sources: readonly ProjectSource[]
   importing: boolean
+  locked: boolean
+  review: Review | null
+  onReviewChange: (review: Review | null) => void
+  onBusyChange: (busy: boolean) => void
 }) {
-  const [state, setState] = useState<Generated | null>(null)
   const [edits, setEdits] = useState<Draft | null>(null)
-  const [chosenDate, setChosenDate] = useState<string | null>(null)
   const [citation, setCitation] = useState<Passage | null>(null)
   const [progress, setProgress] = useState<ModelProgress | null>(null)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const operation = useRef<AbortController | null>(null)
   const hasGpuApi = 'gpu' in navigator && Boolean(navigator.gpu)
+  const chosenDate = state?.chosenDate ?? null
+
+  useEffect(() => {
+    onBusyChange(Boolean(edits || progress))
+  }, [edits, progress, onBusyChange])
+
+  useEffect(() => () => operation.current?.abort(), [])
+
+  function setChosenDate(date: string | null) {
+    if (state) setState({ ...state, chosenDate: date })
+  }
 
   async function generate() {
     if (operation.current || !passages.length || importing || edits) return
@@ -52,8 +58,7 @@ export function GeneratedBrief({ active, passages, sources, importing }: {
         setError('The model returned no verified quotes. Try clearer or shorter sources.')
         return
       }
-      setState({ ...parsed, sources, loadMs: result.loadMs, generationMs: result.generationMs })
-      setChosenDate(null)
+      setState({ ...parsed, sources, chosenDate: null, loadMs: result.loadMs, generationMs: result.generationMs })
       setCitation(null)
       setNotice('Draft ready to review.')
     } catch (reason) {
@@ -87,10 +92,9 @@ export function GeneratedBrief({ active, passages, sources, importing }: {
         draft[key].push({ ...item, text, evidence: previous?.text === text ? previous.evidence : undefined })
       }
     }
-    if (!draft.dates.some((item) => item.id === chosenDate && item.text === state.draft.dates.find(({ id }) => id === chosenDate)?.text)) {
-      setChosenDate(null)
-    }
-    setState({ ...state, draft })
+    const previousDate = state.draft.dates.find(({ id }) => id === chosenDate)
+    const stillSelected = draft.dates.some((item) => item.id === chosenDate && item.text === previousDate?.text)
+    setState({ ...state, draft, chosenDate: stillSelected ? chosenDate : null })
     setCitation(null)
     setEdits(null)
     setNotice('Draft edits saved.')
@@ -98,7 +102,7 @@ export function GeneratedBrief({ active, passages, sources, importing }: {
 
   const current = edits ?? state?.draft
   return (
-    <section className="draft-workspace" aria-labelledby="generate-heading">
+    <section className="draft-workspace" aria-labelledby="generate-heading" inert={locked}>
       <div className="panel">
         <div className="panel-header">
           <div>
@@ -124,7 +128,9 @@ export function GeneratedBrief({ active, passages, sources, importing }: {
           {error && <p className="generation-error" role="alert">{error}</p>}
           <div className="field-hint" role="status">{notice}</div>
           {state && <p className="field-hint">Model load {(state.loadMs / 1000).toFixed(1)} s · Generation {(state.generationMs / 1000).toFixed(1)} s</p>}
-          {state && state.sources !== sources &&
+          {state && state.sources !== sources && (
+            state.sources.length !== sources.length || state.sources.some((source, index) => source.id !== sources[index]?.id)
+          ) &&
             <p className="field-hint">Sources changed after this draft. Regenerate to use the current sources, or discard this draft to clear its evidence.</p>}
           {state && state.rejected > 0 &&
             <p className="field-hint">{state.rejected} model {state.rejected === 1 ? 'entry was' : 'entries were'} omitted because the exact quote could not be verified.</p>}
@@ -188,7 +194,6 @@ export function GeneratedBrief({ active, passages, sources, importing }: {
               ))}
               <button className="button outline" type="button" disabled={!!progress || !!edits} onClick={() => {
                 setState(null)
-                setChosenDate(null)
                 setCitation(null)
                 setNotice('Draft discarded.')
               }}>Discard draft</button>
