@@ -55,10 +55,11 @@ The first public milestone is a sample that anyone can try. Live AI and local pr
 
 **Done when** someone can follow the README from a fresh checkout, save a reviewed brief, and reopen it after restarting the local app.
 
-## Phase 6 — Verify the release and test with a user · Next
+## Phase 6 — Verify the release and test with a user · User trial pending
 
-- [ ] Check the public demo and local edition against the PRD release criteria. Record fixes and verification in [Progress and fixes](PROGRESS.md).
-- [ ] Publish a short walkthrough, evaluation results, and known limitations alongside the demo link.
+- [x] Check the public demo and local edition against the PRD release criteria. Record fixes and verification in [Progress and fixes](PROGRESS.md).
+- [x] Publish a short walkthrough, evaluation results, and known limitations alongside the demo link.
+- [x] Prepare a synthetic kickoff packet and feedback prompts for the [user trial](docs/USER_TRIAL.md).
 - [ ] Ask a freelancer or small agency to try a redacted kickoff packet. Observe the time to a reviewed brief and which AI outputs they correct.
 
 **Done when** the README links to the working demo, documents the local setup and measured results, and the progress log records feedback from a user trial.

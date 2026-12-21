@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Phase 5 complete. Phase 6 is next.** The local full-stack edition saves sources, reviewed drafts, and revision history in SQLite. See [local setup](README.md#run-locally), the [public demo](https://atharvaaa10.github.io/project-brief/), and the [implementation plan](TASKS.md).
+**Phase 6 technical release checks passed.** The [public demo](https://atharvaaa10.github.io/project-brief/), [local edition](README.md#run-locally), and [walkthrough](docs/WALKTHROUGH.md) are ready. The target-user trial is pending. See the [implementation plan](TASKS.md).
 
 ## Decisions recorded
 
@@ -33,6 +33,12 @@ The FastAPI-served app also passed all three WebGPU packets with 11 source-match
 
 The public Pages build passed source search at 1440 and 390 CSS pixels. The published UI made no local API requests. [Successful deployment run](https://github.com/atharvaaa10/project-brief/actions/runs/50727673479)
 
+## Release verification
+
+- The public sample loaded directly and passed keyboard citation review and deadline export checks at 1440 and 320 CSS pixels with WebGPU disabled. Both date citations opened their supporting passages. The sample and fallback made no model or local API requests.
+- On the public build with hardware WebGPU, Edge displayed model-load and generation progress. It passed all three labeled packets, including the PDF and pasted note, with 11 source-matched citations and 14 labeled phrases. The undated packet surfaced a deadline question. Editing and export preserved reviewer attribution and date selection.
+- The local build and restart test passed again. It recovered PDF text, draft edits, citations, and the selected date, then saved a historical revision as a new revision. All nine Node tests and four API tests passed.
+
 | Item | Status | How to verify |
 | --- | --- | --- |
 | Model selection and first-run download | Verified on Edge | The model uses about 300 MB on first use. The example and source search were tested with WebGPU disabled. |
@@ -42,4 +48,4 @@ The public Pages build passed source search at 1440 and 390 CSS pixels. The publ
 
 ## Next checkpoint
 
-Verify both editions against the release criteria, publish a walkthrough, and run a user trial. Git was initialized under the Windows sandbox account. Git commands run as a different local account may require an explicit, repository-scoped trust setting.
+The [trial packet](docs/USER_TRIAL.md) is ready for a freelancer or small-agency reviewer. Record their time to an approved brief, what they corrected, and whether they would use it again. Participant feedback is pending.

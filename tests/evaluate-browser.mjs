@@ -30,6 +30,12 @@ try {
     await page.getByRole('button', { name: 'Generate brief', exact: true }).click()
     const draft = page.getByRole('article', { name: 'Draft for review' })
     const error = page.locator('.generation-error')
+    const loading = page.getByRole('progressbar', { name: 'Loading model' })
+    const generating = page.getByText('Generating a draft from retrieved passages…', { exact: true })
+    await loading.or(error).first().waitFor({ timeout: 15_000 })
+    if (await error.isVisible()) throw new Error(await error.textContent())
+    await generating.or(error).first().waitFor({ timeout: 370_000 })
+    if (await error.isVisible()) throw new Error(await error.textContent())
     await draft.or(error).waitFor({ timeout: 370_000 })
     if (await error.isVisible()) throw new Error(await error.textContent())
 
@@ -60,6 +66,10 @@ try {
 
     const dates = draft.getByRole('region', { name: 'Launch date', exact: true })
     const count = await dates.getByRole('radio').count()
+    if (fixture.expected.dates.length === 0) {
+      assert.equal(count, 0)
+      await dates.getByText('When should the project launch?', { exact: true }).waitFor()
+    }
     if (count) await dates.getByRole('radio').first().check()
     if (report.goals.items) {
       await draft.getByRole('button', { name: 'Edit draft' }).click()

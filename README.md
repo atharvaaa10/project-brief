@@ -2,7 +2,7 @@
 
 Project Brief turns scattered emails, meeting notes, and PDFs into an editable project brief. It links important details back to the source and flags conflicting requirements for review.
 
-[Open the live interactive demo](https://atharvaaa10.github.io/project-brief/)
+[Open the live interactive demo](https://atharvaaa10.github.io/project-brief/) · [Read the walkthrough and evaluation results](docs/WALKTHROUGH.md)
 
 For example, a client email says a website should launch June 10. Kickoff notes say June 17. Project Brief shows both dates with their sources and lets the reviewer choose the agreed date before exporting.
 
@@ -85,3 +85,4 @@ In the GitHub repository settings, choose **Pages → Build and deployment → S
 - [Architecture](ARCHITECTURE.md) describes the two runtimes, data, and AI pipeline.
 - [Tasks and phases](TASKS.md) tracks the build order and completion checks.
 - [Progress and fixes](PROGRESS.md) records decisions, verification, and issues.
+- [User trial](docs/USER_TRIAL.md) includes the kickoff packet and feedback prompts.
