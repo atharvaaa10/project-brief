@@ -6,8 +6,8 @@ Invite one freelancer or someone at a small agency who prepares client kickoff b
 
 Prepare a Markdown brief you would be comfortable sharing for review. Include the goal, deliverables, proposed date or unresolved dates, and questions that need an answer.
 
-1. Select **Search sources** and add the packet.
-2. Generate the draft. Check the supporting text for any item you are unsure about.
+1. Select **Workspace → Add sources** and add the packet. Use **Quick guide** if you want an introduction first.
+2. Open **Review brief** and generate the draft. Check the supporting text for any item you are unsure about.
 3. Edit the draft as needed and export it. Tell the observer when it is ready to share.
 
 Use a browser with WebGPU for the generation trial. If live generation is unavailable, record that result and use the prepared example to test citation review and export.

@@ -1,12 +1,20 @@
-import { ArrowUpRight, FileText, Search, Upload, X } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowRight, ArrowUpRight, FileText, Files, ScanSearch, Search, Sparkles, Upload, X } from 'lucide-react'
+import { useMemo, useRef, useState } from 'react'
 import { indexSources, retrieve, sectionQueries, sourceLimits, type ProjectSource } from './retrieval'
 import { PassageView } from './passage-view'
 import { GeneratedBrief } from './generated-brief'
 import { ProjectLibrary } from './project-library'
 import type { ProjectSnapshot, Review } from './project-data'
+import { workspacePages, type WorkspaceStep } from './routes'
 
-export function SourceWorkspace({ active }: { active: boolean }) {
+const stepIcons = { sources: Files, evidence: Search, review: Sparkles }
+const stepDescriptions = {
+  sources: 'Import your kickoff documents before searching or generating a brief.',
+  evidence: 'Search by phrase or brief section and open the passages behind the results.',
+  review: 'Generate a cited draft, then review the sources, edit the brief, and export it.',
+}
+
+export function SourceWorkspace({ active, step }: { active: boolean; step: WorkspaceStep }) {
   const [sources, setSources] = useState<ProjectSource[]>([])
   const [review, setReview] = useState<Review | null>(null)
   const [reviewBusy, setReviewBusy] = useState(false)
@@ -20,16 +28,14 @@ export function SourceWorkspace({ active }: { active: boolean }) {
   const [busy, setBusy] = useState(false)
   const [errors, setErrors] = useState<string[]>([])
   const [status, setStatus] = useState('')
-  const heading = useRef<HTMLHeadingElement>(null)
+  const fileInput = useRef<HTMLInputElement>(null)
   const atLimit = sources.length >= sourceLimits.count
 
   const passages = useMemo(() => indexSources(sources), [sources])
   const results = useMemo(() => retrieve(passages, submittedQuery), [passages, submittedQuery])
   const match = results.find((result) => result.id === selected)
-
-  useEffect(() => {
-    if (active) heading.current?.focus()
-  }, [active])
+  const currentPage = workspacePages.find((page) => page.step === step)!
+  const StepIcon = stepIcons[step]
 
   async function importFiles(files: File[]) {
     if (busy || atLimit || !files.length) return
@@ -111,33 +117,48 @@ export function SourceWorkspace({ active }: { active: boolean }) {
   }
 
   return (
-    <main className="workspace" hidden={!active}>
-      <div className="project-header">
+    <section className="workspace workspace-page" hidden={!active} aria-labelledby="workspace-heading">
+      <div className="project-header workspace-intro">
         <div>
-          <h1 ref={heading} tabIndex={-1}>Search project sources</h1>
-          <p className="summary">{import.meta.env.MODE === 'desktop'
-            ? 'Find supporting passages in PDFs or notes. Save reviewed work to this computer.'
-            : 'Find supporting passages in up to three PDFs or notes. Your documents stay in this browser tab.'}</p>
+          <span className="page-symbol"><StepIcon size={22} aria-hidden="true" /></span>
+          <h1 id="workspace-heading" tabIndex={-1}>{currentPage.title}</h1>
+          <p className="summary">{stepDescriptions[step]}</p>
         </div>
+        <a href="#/guide" className="guide-link">How it works <ArrowUpRight size={16} aria-hidden="true" /></a>
       </div>
+      <nav aria-label="Workspace steps" className="workspace-steps">
+        {workspacePages.map(({ step: destination, label }) => {
+          const Icon = stepIcons[destination]
+          return <a key={destination} href={'#/workspace/' + destination} aria-current={step === destination ? 'step' : undefined}>
+            <Icon size={17} aria-hidden="true" /> {label}
+          </a>
+        })}
+      </nav>
       {import.meta.env.MODE === 'desktop' && <ProjectLibrary active={active} snapshot={{ schemaVersion: 1, sources, review }}
         working={busy || reviewBusy} onOpen={openSnapshot} onBusyChange={setLibraryBusy} />}
-      <div className="source-workbench" inert={libraryBusy}>
+      <div className="source-workbench stage-sources" hidden={step !== 'sources'} inert={libraryBusy}>
         <section className="panel" aria-labelledby="import-heading">
           <div className="panel-header">
-            <h2 id="import-heading">Your sources</h2>
-            <span className="reviewer-label">{sources.length} of {sourceLimits.count}</span>
+            <div><h2 id="import-heading">Import documents</h2><p className="panel-subtitle">Use a PDF or paste a note.</p></div>
           </div>
           <div className="source-panel-body">
-            <label className="field-label" htmlFor="pdf-upload"><Upload size={16} aria-hidden="true" /> Add text PDFs</label>
-            <input id="pdf-upload" className="upload-input" type="file" accept=".pdf,application/pdf" multiple
+            <div className="dropzone" onDragOver={(event) => event.preventDefault()} onDrop={(event) => {
+              event.preventDefault()
+              void importFiles(Array.from(event.dataTransfer.files))
+            }}>
+            <span className="feature-icon"><Upload size={20} aria-hidden="true" /></span>
+            <p>Drop a text PDF here</p>
+            <p id="pdf-limits" className="field-hint">Up to 5 MB, 30 pages, and 80,000 extracted characters per PDF.</p>
+            <button type="button" className="button outline" disabled={atLimit || busy} onClick={() => fileInput.current?.click()}>Browse files</button>
+            <input id="pdf-upload" className="visually-hidden" ref={fileInput} type="file" accept=".pdf,application/pdf" multiple
+              tabIndex={-1} aria-label="Add text PDFs"
               aria-describedby="pdf-limits" disabled={atLimit || busy}
               onChange={(event) => {
                 const files = Array.from(event.currentTarget.files ?? [])
                 event.currentTarget.value = ''
                 void importFiles(files)
               }} />
-            <p id="pdf-limits" className="field-hint">Up to 5 MB, 30 pages and 80,000 extracted characters per PDF.</p>
+            </div>
             <form className="note-form" onSubmit={(event) => { event.preventDefault(); addNote() }}>
               <label className="field-label" htmlFor="note-title">Note title <span>(optional)</span></label>
               <input id="note-title" className="field" value={title} maxLength={100} disabled={atLimit || busy}
@@ -149,6 +170,18 @@ export function SourceWorkspace({ active }: { active: boolean }) {
             </form>
             {errors.length > 0 && <ul role="alert" className="source-errors">{errors.map((error, index) => <li key={index}>{error}</li>)}</ul>}
             <p className="field-hint" role="status">{atLimit ? 'Source limit reached. Remove a source to add another.' : status}</p>
+          </div>
+        </section>
+        <section className="panel" aria-labelledby="source-list-heading">
+          <div className="panel-header">
+            <div><h2 id="source-list-heading">Your sources</h2><p className="panel-subtitle">Ready for evidence search and drafting</p></div>
+            <span className="reviewer-label">{sources.length} of {sourceLimits.count}</span>
+          </div>
+          <div className="source-panel-body sources-summary">
+            {!sources.length && <div className="empty-state">
+              <span className="feature-icon"><Files size={22} aria-hidden="true" /></span>
+              <h3>No sources yet</h3><p>Add a PDF or note to start a project.</p>
+            </div>}
             {sources.length > 0 && (
               <ul className="imported-sources" aria-label="Imported sources">
                 {sources.map((source) => (
@@ -165,8 +198,14 @@ export function SourceWorkspace({ active }: { active: boolean }) {
                 ))}
               </ul>
             )}
+            {sources.length > 0 && <div className="source-next">
+              <a className="button primary" href="#/workspace/evidence">Find evidence <ArrowRight size={16} aria-hidden="true" /></a>
+              <a className="button outline" href="#/workspace/review">Review brief</a>
+            </div>}
           </div>
         </section>
+      </div>
+      <div className="source-workbench stage-evidence" hidden={step !== 'evidence'} inert={libraryBusy}>
         <section className="panel" aria-labelledby="search-heading">
           <div className="panel-header"><h2 id="search-heading">Find evidence</h2></div>
           <div className="source-panel-body">
@@ -208,10 +247,18 @@ export function SourceWorkspace({ active }: { active: boolean }) {
             )}
           </div>
         </section>
-        {match && <PassageView match={match} sources={sources} active={active} />}
+        {match ? <PassageView match={match} sources={sources} active={active && step === 'evidence'} /> :
+          <section className="panel evidence-empty" aria-label="Source preview">
+            <div className="empty-state"><span className="feature-icon"><ScanSearch size={24} aria-hidden="true" /></span>
+              <h3>Source preview</h3><p>{sources.length ? 'Select a result to see its exact passage and page.' : 'Import sources to search their contents.'}</p>
+              {!sources.length && <a className="guide-link" href="#/workspace/sources">Add sources <ArrowRight size={15} aria-hidden="true" /></a>}
+            </div>
+          </section>}
       </div>
-      <GeneratedBrief key={workspaceVersion} active={active} passages={passages} sources={sources} importing={busy} locked={libraryBusy}
-        review={review} onReviewChange={setReview} onBusyChange={setReviewBusy} />
-    </main>
+      <div hidden={step !== 'review'}>
+        <GeneratedBrief key={workspaceVersion} active={active && step === 'review'} passages={passages} sources={sources} importing={busy} locked={libraryBusy}
+          review={review} onReviewChange={setReview} onBusyChange={setReviewBusy} />
+      </div>
+    </section>
   )
 }

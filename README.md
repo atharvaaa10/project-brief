@@ -8,7 +8,7 @@ For example, a client email says a website should launch June 10. Kickoff notes 
 
 ## Current status
 
-The interactive sample, source search, and on-device brief generation are available on GitHub Pages. The local full-stack edition adds saved projects and revision history.
+The GitHub Pages app opens on an overview with a guided tutorial, a worked example, and a workspace for adding sources, finding evidence, and reviewing a draft. The local full-stack edition adds saved projects and revision history.
 
 ## Run locally
 
@@ -22,17 +22,17 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn server.app:app --host 127.0.0.1 --port 8000 --no-proxy-headers
 ```
 
-Open [the local app](http://127.0.0.1:8000/), then select **Search sources**. Import sources, generate and review a brief, and use **Local projects** to name and save it. After restarting the server, select the saved project and choose **Open project**. Use **Revision history** to reopen a saved version. Saving from a historical version creates a new latest revision.
+Open [the local app](http://127.0.0.1:8000/), then select **Workspace**. Import sources, open **Review brief**, and use **Local projects** to name and save the reviewed brief. After restarting the server, select the saved project and choose **Open project**. Use **Revision history** to reopen a saved version. Saving from a historical version creates a new latest revision.
 
 FastAPI serves the UI and API at the same local address. SQLite stores extracted source text, draft revisions, and review choices in `.project-brief/projects.sqlite3`. To use a different database file, set `PROJECT_BRIEF_DB_PATH` before starting the server.
 
 For static frontend development, use `npm.cmd run dev`. The GitHub Pages build uses `npm.cmd run build` and writes to `dist/`. The local build writes to `dist-local/`.
 
-Open either launch date's citation to inspect its source. Choose a date or leave the conflict open, then select **Export Markdown** to see the decision and open question in the downloaded brief.
+Open **Example brief** to inspect either launch date's citation. Choose a date or leave the conflict open, then select **Export Markdown** to see the decision and open question in the downloaded brief.
 
 ## Search your own sources
 
-Select **Search sources** and add up to three text PDFs or pasted notes. Enter a phrase or select a brief section to retrieve matching passages. Open a result to see the highlighted excerpt in the extracted text and its page number when available.
+In **Workspace → Add sources**, import up to three text PDFs or pasted notes. Open **Find evidence** and enter a phrase or select a brief section. Open a result to see the highlighted excerpt and its page number when available.
 
 Each PDF can be up to 5 MB, 30 pages, and 80,000 extracted characters. Notes are limited to 20,000 characters. Use PDFs with selectable text. On the public demo, imports stay in the browser tab and are cleared on reload.
 
@@ -40,7 +40,7 @@ Run `npm.cmd test` to reproduce the keyword baseline. It found all six labeled p
 
 ## Generate a brief
 
-From **Search sources**, import documents and select **Generate brief**. The app retrieves passages for each section, then runs Qwen2.5-0.5B Instruct with WebLLM in a browser worker. First use downloads about 300 MB of model and runtime files. Use a WebGPU-capable browser with hardware acceleration. Search and the prepared example work independently. [Model files](https://huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/tree/main) · [WebLLM documentation](https://webllm.mlc.ai/docs/user/basic_usage.html)
+After importing documents, open **Workspace → Review brief** and select **Generate brief**. The app retrieves passages for each section, then runs Qwen2.5-0.5B Instruct with WebLLM in a browser worker. First use downloads about 300 MB of model and runtime files. Use a WebGPU-capable browser with hardware acceleration. Search and the prepared example work independently. [Model files](https://huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f32_1-MLC/tree/main) · [WebLLM documentation](https://webllm.mlc.ai/docs/user/basic_usage.html)
 
 Review each quote in its original context, select a date or leave it open, and export Markdown. Changes to extracted wording are marked reviewer-entered. Generation uses your device, and first-time model downloads come from public model hosts.
 
@@ -59,6 +59,8 @@ node tests/evaluate-browser.mjs http://127.0.0.1:4173/
 ```
 
 The runner imports labeled packets that cover conflicting dates, a missing deadline, and a PDF combined with a pasted note. It checks displayed citations against the original text, reports section coverage and visible date conflicts, and tests editing and export. The checked-in Node tests also cover malformed drafts and invalid evidence references.
+
+Run `node tests/ui-browser.mjs http://127.0.0.1:4173/` against the public-mode preview to check the tutorial, direct page links, source navigation, and WebGPU fallback at desktop and mobile widths.
 
 ### Verify local storage
 

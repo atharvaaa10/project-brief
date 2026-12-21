@@ -11,6 +11,8 @@
 
 The public build needs no backend or API key. It bundles a synthetic sample and its prepared draft. The sample path loads independently of WebLLM. Live mode downloads model assets on first use. Document text goes through the browser pipeline, and the public build sends no document content to a backend. The local API binds to loopback for the single-user MVP.
 
+Hash routes make the overview, example, tutorial, and each workspace step directly linkable from GitHub Pages. The workspace stays mounted while visitors switch pages, which preserves imported sources, draft edits, and local project state for the session.
+
 ## Ingestion and generation
 
 1. Parse each text PDF or pasted note. Keep a source ID, title, page number for PDFs, and text offsets for excerpts. Surface failures such as an unreadable file or a PDF with no extractable text.

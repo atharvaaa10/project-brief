@@ -1,6 +1,6 @@
 import {
   ArrowDownToLine, ArrowUpRight, CalendarDays, Check, CircleHelp, FileText,
-  Flag, Layers3, Link2, Mail, PencilLine, RotateCcw, Search, Target,
+  Flag, Layers3, Link2, Mail, PencilLine, RotateCcw, Target,
 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -8,15 +8,19 @@ import {
   briefSections, createMarkdown, deadlineOptions, project, sources,
   type BriefEdits, type Citation, type Deadline, type SourceId,
 } from './sample'
+import '@fontsource-variable/dm-sans'
 import './styles.css'
+import './shell.css'
 import { SourceWorkspace } from './source-workspace'
 import { downloadMarkdown } from './download'
+import { AppShell } from './app-shell'
+import { useRoute, type WorkspaceStep } from './routes'
+import { Guide, Overview } from './welcome'
 
 const sourceIds: SourceId[] = ['email', 'kickoff', 'scope']
 const sectionIcons = [Target, Layers3, CircleHelp]
 
-function App() {
-  const [screen, setScreen] = useState<'sample' | 'sources'>('sample')
+function ExampleBrief({ active }: { active: boolean }) {
   const [citation, setCitation] = useState<Citation>({ source: 'email', excerpt: 0 })
   const [deadline, setDeadline] = useState<Deadline | null>(null)
   const [edits, setEdits] = useState<BriefEdits>({})
@@ -69,35 +73,19 @@ function App() {
   }
 
   return (
-    <>
-      <header className="topbar">
-        <div className="topbar-inner">
-          <div className="brand"><span className="brand-mark"><FileText size={19} aria-hidden="true" /></span> Project Brief</div>
-          <div className="workspace-nav">
-            {screen === 'sample' ? (
-              <>
-                <button className="button reset" type="button" onClick={resetExample}>
-                  <RotateCcw size={15} aria-hidden="true" /> <span className="reset-label">Reset example</span>
-                </button>
-                <button className="button workspace-action" type="button" onClick={() => setScreen('sources')}>
-                  <Search size={15} aria-hidden="true" /> Search sources
-                </button>
-              </>
-            ) : <button className="button workspace-action" type="button" onClick={() => setScreen('sample')}>Back to example</button>}
-          </div>
-        </div>
-      </header>
-
-      <main className="workspace" hidden={screen !== 'sample'}>
+      <section className="workspace example-page" hidden={!active} aria-labelledby="example-heading">
         <div className="project-header">
           <div>
-            <p className="eyebrow"><span /> Sample project</p>
-            <h1>{project.title}</h1>
+            <p className="page-kicker">Example brief</p>
+            <h1 id="example-heading" tabIndex={-1}>{project.title}</h1>
             <p className="summary">{project.summary}</p>
           </div>
-          <button className="button primary" type="button" onClick={exportBrief} disabled={draft !== null}>
-            <ArrowDownToLine size={18} aria-hidden="true" /> Export Markdown
-          </button>
+          <div className="example-actions">
+            <button className="button outline" type="button" onClick={resetExample}><RotateCcw size={15} aria-hidden="true" /> Reset example</button>
+            <button className="button primary" type="button" onClick={exportBrief} disabled={draft !== null}>
+              <ArrowDownToLine size={18} aria-hidden="true" /> Export Markdown
+            </button>
+          </div>
         </div>
 
         <form className="workbench" onSubmit={(event) => { event.preventDefault(); finishEdit(true) }}>
@@ -208,9 +196,21 @@ function App() {
           </aside>
         </form>
         <p className="status-message" role="status">{status}</p>
-      </main>
-      <SourceWorkspace active={screen === 'sources'} />
-    </>
+      </section>
+  )
+}
+
+function App() {
+  const route = useRoute()
+  const workspace = route.startsWith('workspace/')
+  const step = workspace ? route.split('/')[1] as WorkspaceStep : 'sources'
+  return (
+    <AppShell route={route}>
+      {route === 'overview' && <Overview />}
+      <Guide active={route === 'guide'} />
+      <ExampleBrief active={route === 'example'} />
+      <SourceWorkspace active={workspace} step={step} />
+    </AppShell>
   )
 }
 

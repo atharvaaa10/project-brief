@@ -17,7 +17,7 @@ try {
       if (!['GET', 'HEAD'].includes(request.method())) outboundWrites.push(request.method())
     })
     await page.goto(url)
-    await page.getByRole('button', { name: 'Search sources' }).click()
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Workspace' }).click()
     for (const note of fixture.notes) {
       await page.getByLabel('Note title').fill(note.title)
       await page.getByLabel('Paste a note').fill(note.text)
@@ -27,6 +27,7 @@ try {
       await page.getByLabel('Add text PDFs').setInputFiles(file.path)
       await page.getByText(file.label.split(' · ')[0], { exact: true }).waitFor()
     }
+    await page.getByRole('navigation', { name: 'Workspace steps' }).getByRole('link', { name: 'Review brief' }).click()
     await page.getByRole('button', { name: 'Generate brief', exact: true }).click()
     const draft = page.getByRole('article', { name: 'Draft for review' })
     const error = page.locator('.generation-error')

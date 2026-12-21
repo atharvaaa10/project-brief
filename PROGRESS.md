@@ -4,6 +4,16 @@
 
 **Phase 6 technical release checks passed.** The [public demo](https://atharvaaa10.github.io/project-brief/), [local edition](README.md#run-locally), and [walkthrough](docs/WALKTHROUGH.md) are ready. The target-user trial is pending. See the [implementation plan](TASKS.md).
 
+## Interface and onboarding
+
+The app has an overview, a four-step Quick Guide, an example review, and a workspace with separate routes for import, evidence search, and draft review. Guided steps and imported work persist as visitors switch pages in the same tab. The example still opens from the overview in one click.
+
+Local browser checks passed at 1440, 390, and 320 CSS pixels. They covered browser back navigation, tutorial progress, drag-and-drop PDF import, evidence links, and the WebGPU fallback. Both builds and the local save, restart, and revision-history test passed.
+
+The [cover artwork](public/art/brief-cover.webp) was created with the built-in image generation tool and encoded as WebP. Generation prompt follows.
+
+> A premium art-directed editorial still life for the right side of a wide dashboard hero for a product for reviewing project documents. Photorealistic scene with a small, neatly aligned stack of cream paper sheets and translucent dark emerald acetate report covers, two or three separated sheets slightly offset above it, and a subtle lime highlighter stroke on the top page. Paper contains only fine abstract ruled marks and a few understated diagram blocks, no readable words, no numbers, no logos, no UI mockup. Deep near-black forest green seamless tabletop and backdrop #101e1b, realistic soft shadows, directional side studio light, rich material textures, restrained modern design; view from above at a 40 degree angle. Arrange all visually important objects in the center-right, with generous dark negative space along the left edge for the application to place its own live type. Wide 3:2 landscape crop, clean striking silhouettes, premium print design, no people. Use-case: photorealistic-natural.
+
 ## Decisions recorded
 
 | Decision | Reason |

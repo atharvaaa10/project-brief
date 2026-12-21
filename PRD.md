@@ -17,6 +17,7 @@ The first audience is freelancers and small agencies that scope client projects.
 ## Release criteria
 
 - A first-time visitor can open the prepared sample in one click without signing in or downloading a model.
+- The overview and tutorial explain supported inputs, model requirements, review, and export before a visitor starts.
 - Both dates in the sample conflict link to the actual supporting text. Resolving the conflict updates the brief and its export.
 - On a supported browser, a visitor can generate a new brief from pasted notes and a text-based PDF. The UI communicates model download and generation progress.
 - AI-generated claims presented as sourced have valid evidence references. Missing information appears as an open question. User edits are identified as reviewer-entered when the cited evidence no longer supports them.

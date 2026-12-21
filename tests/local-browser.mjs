@@ -52,7 +52,7 @@ async function stopServer() {
 async function enterWorkspace(page) {
   const response = await page.goto(url)
   assert.equal(response.status(), 200, 'Run npm run build:local before the browser test.')
-  await page.getByRole('button', { name: 'Search sources' }).click()
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Workspace' }).click()
   return page.getByRole('region', { name: 'Local projects' })
 }
 
@@ -80,6 +80,8 @@ try {
     await library.getByRole('option', { name: 'Review recovery' }).waitFor({ state: 'attached' })
     await library.getByLabel('Saved projects').selectOption({ label: 'Review recovery' })
     await library.getByRole('button', { name: 'Open project' }).click()
+    await library.getByText(/Opened revision/).waitFor()
+    await page.getByRole('navigation', { name: 'Workspace steps' }).getByRole('link', { name: 'Review brief' }).click()
     return page.getByRole('article', { name: 'Draft for review' })
   }
 
@@ -121,7 +123,11 @@ try {
 
   await library.getByLabel('Saved projects').selectOption({ label: 'Saved sources' })
   await library.getByRole('button', { name: 'Open project' }).click()
+  await library.getByText('Opened revision 1.', { exact: true }).waitFor()
+  const workspaceSteps = page.getByRole('navigation', { name: 'Workspace steps' })
+  await workspaceSteps.getByRole('link', { name: 'Add sources' }).click()
   await page.getByText('northstar-scope.pdf', { exact: true }).waitFor()
+  await workspaceSteps.getByRole('link', { name: 'Find evidence' }).click()
   await page.getByRole('button', { name: 'Deliverables', exact: true }).click()
   await page.getByRole('button', { name: /northstar-scope\.pdf.*Page 1/ }).click()
   assert.match(await page.locator('mark:visible').textContent(), /three case studies/)

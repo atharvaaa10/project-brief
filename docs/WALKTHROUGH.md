@@ -4,7 +4,7 @@
 
 ## See the review workflow
 
-1. Open the demo to see the prepared Northstar website redesign brief.
+1. Open the demo and choose **Explore example** to see the prepared Northstar website redesign brief. **Quick guide** explains the full workflow before you import anything.
 2. Under **Launch date**, open the client email and kickoff notes citations. Each one highlights the passage that supports its date.
 3. Select June 17, edit any part of the brief, and choose **Export Markdown**. The download records the chosen date and retains the open question about who approves the copy.
 
@@ -12,13 +12,13 @@
 
 ## Generate a brief from new sources
 
-1. Select **Search sources**. Add the [sample scope PDF](https://atharvaaa10.github.io/project-brief/sources/northstar-scope.pdf) and paste the following note.
+1. Select **Workspace → Add sources**. Add the [sample scope PDF](https://atharvaaa10.github.io/project-brief/sources/northstar-scope.pdf) and paste the following note.
 
    > Project goal: Showcase recent case studies and increase client inquiries.
    >
    > Launch deadline: June 17.
 
-2. Select **Generate brief** in a browser with WebGPU support. The first run downloads about 300 MB. The site shows separate load and generation states.
+2. Open **Review brief** and select **Generate brief** in a browser with WebGPU support. The first run downloads about 300 MB. The site shows separate load and generation states.
 3. Inspect a citation from the PDF. The viewer opens the extracted source text with its page number. Edit a draft item to see its attribution change to **Reviewer-entered**.
 4. Export the reviewed draft. To save and reopen it later, use **Local projects** in the [local edition](../README.md#run-locally).
 
